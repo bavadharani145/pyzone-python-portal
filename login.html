@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+<title>Login System</title>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Main Login Options -->
+    <div id="mainLogin">
+        <h2>Select Login Type</h2>
+        <button class="option-btn" onclick="showUserLogin()">User Login</button>
+        <button class="option-btn" onclick="showAdminLogin()">Admin Login</button>
+        <button class="back-btn" onclick="window.location.href='index.html'">Back</button>
+        
+    </div>
+
+    <!-- User Login Form -->
+    <div id="userLogin" class="hidden">
+        <h2>User Login</h2>
+        <input type="text" id="userName" placeholder="Enter your name">
+        <input type="text" id="regNumber" placeholder="12-digit register number" maxlength="12">
+        <input type="password" id="userPassword" placeholder="8-character password" maxlength="8">
+        <button onclick="userLogin()">Login</button>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <!-- Admin Login Form -->
+    <div id="adminLogin" class="hidden">
+        <h2>Admin Login</h2>
+        <input type="text" id="adminName" placeholder="Admin name">
+        <input type="password" id="adminPassword" placeholder="8-character password" maxlength="8">
+        <button onclick="adminLogin()">Login</button>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+</div>
+
+<script>
+function showUserLogin() {
+    document.getElementById("mainLogin").classList.add("hidden");
+    document.getElementById("userLogin").classList.remove("hidden");
+}
+
+function showAdminLogin() {
+    document.getElementById("mainLogin").classList.add("hidden");
+    document.getElementById("adminLogin").classList.remove("hidden");
+}
+
+function goBack() {
+    document.getElementById("userLogin").classList.add("hidden");
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("mainLogin").classList.remove("hidden");
+}
+
+function userLogin() {
+    let name = document.getElementById("userName").value;
+    let reg = document.getElementById("regNumber").value;
+    let pass = document.getElementById("userPassword").value;
+
+    if (reg.length !== 12) {
+        alert("Register number must be 12 characters!");
+        return;
+    }
+    if (pass.length !== 8) {
+        alert("Password must be 8 characters!");
+        return;
+    }
+
+    alert("User Login Successful ✅");
+}
+
+function adminLogin() {
+    let name = document.getElementById("adminName").value;
+    let pass = document.getElementById("adminPassword").value;
+
+    if (pass.length !== 8) {
+        alert("Admin password must be 8 characters!");
+        return;
+    }
+
+    alert("Admin Login Successful ✅");
+}
+</script>
+
+</body>
+</html>

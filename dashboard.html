@@ -1,0 +1,60 @@
+<!-- Dashboard Container -->
+ <!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+<title>Dashboard</title>
+</head>
+<body>
+
+<div class="dashboard-container" id="dashboardBox">
+    <div id="infoBox" style="display:none;">
+    <p id="infoContent"></p>
+</div>
+    <h2>Dashboard</h2>
+    
+    <button onclick="showSection('score')">View Score</button>
+    <button onclick="showSection('completion')">Completion Status</button>
+    <button onclick="goToRecent()">Recently Continued Module</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- Small Info Box -->
+<div class="info-box" id="infoBox" style="display:none;">
+    <p id="infoContent"></p>
+</div>
+<script>
+function openDashboard() {
+    document.getElementById("dashboardBox").style.display = "block";
+}
+
+function showSection(type) {
+    let infoBox = document.getElementById("infoBox");
+    let content = document.getElementById("infoContent");
+
+    infoBox.style.display = "block";
+
+    if(type === "score") {
+        content.innerHTML = "Your Score: 85%";
+    }
+
+    else if (type === "completion")
+         {
+        content.innerHTML = "Completion Status: 70% Completed";
+    }
+}
+
+function goToRecent() {
+    window.location.href = "module.html";  // redirect to recent module page
+}
+
+function logout() {
+    localStorage.clear();   // clears saved login data
+    alert("Logged out successfully!");
+    window.location.href = "index.html";   // back to login page
+}
+</script>
+
+
+</body>
+</html>
